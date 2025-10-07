@@ -1,0 +1,76 @@
+# ==================================================
+# Configuration for Carbon Emission Analysis System
+# ==================================================
+
+project_name: "Carbon Emission Analysis System"
+
+# --- File Paths ---
+data_paths:
+  # Relative to the project root/data directory
+  generation_file: "火力发电厂产能及坐标数据Lecture1.csv"
+  light_file: "火力发电厂产能及坐标数据Lecture2.csv"
+  # Absolute paths for initial data copying if files are missing
+  src_generation_file: "/Users/isaac/Desktop/basecode/basecode0907/附件1：火力发电厂产能及坐标数据Lecture1.csv"
+  src_light_file: "/Users/isaac/Desktop/basecode/basecode0907/附件1：火力发电厂产能及坐标数据Lecture2.csv"
+
+output_paths:
+  base_dir: "output"
+  figures_dir: "figures"
+  results_dir: "results"
+  models_dir: "models"
+  logs_dir: "logs"
+
+# --- Analysis Parameters ---
+analysis_params:
+  prediction_year: 2022
+
+# --- Model Hyperparameters ---
+model_params:
+  lstm:
+    plant_emb_dim: 32
+    lstm_hidden_dim: 512
+    lstm_layers: 3
+    dropout: 0.2
+    epochs: 200
+    batch_size: 256
+    learning_rate: 0.001
+
+# --- Data Constants ---
+# These constants are kept in Chinese to match the source data files.
+data_constants:
+  emission_factors_province:
+    '北京': 0.5580
+    '天津': 0.7041
+    '河北': 0.7252
+    '山西': 0.7096
+    '内蒙古': 0.6849
+    '辽宁': 0.5626
+    '吉林': 0.4932
+    '黑龙江': 0.5368
+    '上海': 0.5849
+    '江苏': 0.5978
+    '浙江': 0.5153
+    '安徽': 0.6782
+    '福建': 0.4092
+    '江西': 0.5752
+    '山东': 0.6410
+    '河南': 0.6058
+    '湖北': 0.4364
+    '湖南': 0.4900
+    '广东': 0.4403
+    '广西': 0.4044
+    '海南': 0.4184
+    '重庆': 0.5227
+    '四川': 0.1404
+    '贵州': 0.4989
+    '云南': 0.1073
+    '陕西': 0.6558
+    '甘肃': 0.4772
+    '青海': 0.1567
+    '宁夏': 0.6423
+    '新疆': 0.6231
+
+# --- Visualization Settings ---
+visualization:
+  font: "SimHei" 
+  style: "seaborn-v0_8-whitegrid"

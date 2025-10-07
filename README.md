@@ -1,83 +1,241 @@
-# TSRF-Transformer: Two-Stage Residual Fitting with Spatial-Aware Transformer Framework
+# Carbon Emission Analysis System
 
-## Project Overview
+[![Python](https://img.shields.io/badge/Python-3.8%2B-blue.svg)](https://www.python.org/)
+[![License](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
+[![Status](https://img.shields.io/badge/Status-Active-brightgreen.svg)]()
 
-This is a complete research solution for thermal power plant electricity generation prediction and carbon emission estimation. The project implements an innovative Two-Stage Residual Fitting (TSRF) approach, combining economic baseline models with deep learning enhancement techniques to more accurately predict electricity generation from thermal power plants.
+A comprehensive carbon emission analysis and prediction system using machine learning techniques. This project provides tools for data processing, model training, prediction, and visualization of carbon emission data.
 
-## Core Methodology
+## 🚀 Features
 
-1. **Stage 1 - Economic Baseline**: Use Two-Way Fixed Effects (TWFE) models to capture linear and basic structural effects in the data, and extract unexplained residuals.
-2. **Stage 2 - Deep Learning Enhancement**: Use a spatial-informed Transformer model specifically designed to learn complex nonlinear, spatio-temporal residual patterns from Stage 1.
-3. **Final Prediction**: TWFE prediction + Transformer residual prediction.
+- **Multi-Model Support**: LSTM, ARIMA, and Random Forest models for carbon emission prediction
+- **Data Processing**: Comprehensive data cleaning, preprocessing, and feature engineering
+- **Advanced Visualization**: Academic-style charts, dashboards, and performance metrics
+- **Model Persistence**: Save and load trained models for reuse
+- **Comprehensive Logging**: Detailed logging system for monitoring and debugging
+- **Professional Reports**: Generate detailed analysis reports with visualizations
 
-## Project Structure
+## 📁 Project Structure
 
 ```
-├── config.py              # Configuration parameters and constants
-├── utils.py               # Utility functions (evaluation metrics, data processing, etc.)
-├── models.py              # Model definitions (SpatioTemporalTransformer, etc.)
-├── data_processing.py     # Data loading and preprocessing
-├── main.py                # Main script implementing the complete workflow
-├── visualization.py       # Visualization functionality module
-├── visualize_results.py   # Visualization entry script
-├── requirements.txt       # Project dependencies
-├── thermal_power_generation_data.csv        # Thermal power plant capacity data
-└── thermal_power_light_intensity_data.csv   # Thermal power plant light intensity data
+carbon_emission_analysis_oss/
+├── data/                          # Data directory
+│   ├── raw/                       # Raw data files
+│   ├── processed/                 # Processed data files
+│   └── predictions/               # Prediction results
+├── models/                        # Trained model files
+│   ├── lstm/                      # LSTM model files
+│   ├── arima/                     # ARIMA model files
+│   └── random_forest/             # Random Forest model files
+├── outputs/                       # Output files
+│   ├── charts/                    # Generated charts
+│   ├── reports/                   # Analysis reports
+│   └── logs/                      # Log files
+├── src/                           # Source code
+│   ├── core/                      # Core functionality
+│   │   ├── data_processor.py      # Data processing utilities
+│   │   └── models.py              # Machine learning models
+│   ├── utils/                     # Utility functions
+│   │   ├── config.py              # Configuration settings
+│   │   └── logger.py              # Logging utilities
+│   └── visualization/             # Visualization modules
+│       └── visualization.py       # Chart generation
+├── main.py                        # Main execution script
+├── requirements.txt               # Python dependencies
+└── README.md                      # Project documentation
 ```
 
-## Installation
+## 🛠️ Installation
 
-```bash
-pip install -r requirements.txt
-```
+### Prerequisites
 
-## Usage
+- Python 3.8 or higher
+- pip package manager
 
-### 1. Run Main Model Training and Evaluation
+### Setup
+
+1. **Clone the repository**
+   ```bash
+   git clone <repository-url>
+   cd carbon_emission_analysis_oss
+   ```
+
+2. **Install dependencies**
+   ```bash
+   pip install -r requirements.txt
+   ```
+
+3. **Verify installation**
+   ```bash
+   python main.py --help
+   ```
+
+## 📊 Usage
+
+### Basic Usage
+
+Run the complete analysis pipeline:
 
 ```bash
 python main.py
 ```
 
-This executes the complete workflow, including data loading, preprocessing, baseline model fitting, TSRF-Transformer model training, and result saving.
+### Advanced Options
 
-### 2. Run Visualization Analysis
+The system supports various command-line options for customized analysis:
 
 ```bash
-python visualize_results.py
+# Train specific models
+python main.py --models lstm,arima
+
+# Use custom data file
+python main.py --data-file path/to/your/data.csv
+
+# Generate specific visualizations
+python main.py --visualize performance,comparison
+
+# Enable verbose logging
+python main.py --verbose
 ```
 
-This loads saved models and result data, generating various visualization charts including performance comparison, error analysis, time series decomposition, attention mechanism analysis, and geospatial analysis.
+### Data Format
 
-## Data Description
+The system expects CSV data with the following structure:
 
-The project uses two main data files:
-- `thermal_power_generation_data.csv`: Contains thermal power plant capacity, coordinates, and multi-year electricity generation data
-- `thermal_power_light_intensity_data.csv`: Contains thermal power plant light intensity data
+```csv
+Year,Province,GDP,Population,Energy_Consumption,Carbon_Emission
+2010,Beijing,15000,20000000,50000,12000
+2011,Beijing,16000,20500000,52000,12500
+...
+```
 
-## Output Results
+Required columns:
+- `Year`: Time period
+- `Province`: Geographic region
+- `GDP`: Gross Domestic Product
+- `Population`: Population count
+- `Energy_Consumption`: Energy consumption data
+- `Carbon_Emission`: Target variable for prediction
 
-After running the main script, the following output files will be generated:
-- `df_results.csv`: Model performance evaluation results
-- `df_final_predictions.csv`: Data table containing all model predictions
-- `train_df_for_viz.csv`: Training data for visualization
-- `tsrf_model_statedict.pth`: Trained TSRF-Transformer model weights
-- `scalers.pkl`: Scalers for data inverse transformation
-- `X_transformer_tensor.pt`: Input data for the Transformer model
+## 🤖 Models
 
-After running the visualization script, multiple chart files (PNG format) will be generated, including performance comparison charts, prediction error distribution charts, time series decomposition charts, attention heatmaps, and geospatial analysis charts.
+### LSTM (Long Short-Term Memory)
+- **Purpose**: Time series prediction with memory of long-term dependencies
+- **Best for**: Sequential data with temporal patterns
+- **Parameters**: Configurable hidden layers, sequence length, and epochs
 
-## Technical Features
+### ARIMA (AutoRegressive Integrated Moving Average)
+- **Purpose**: Statistical time series forecasting
+- **Best for**: Data with trend and seasonal patterns
+- **Parameters**: Auto-optimized (p,d,q) parameters
 
-- **Multi-model comparison**: Implements comparative analysis of Pooled OLS, Two-Way Fixed Effects (TWFE), Gradient Boosting, and TSRF-Transformer models
-- **Spatial awareness**: Transformer model incorporates spatial coordinate information to capture geographic spatial correlations
-- **Temporal attention mechanism**: Model can learn dependencies between different years and capture time series features
-- **Comprehensive evaluation system**: Uses multiple metrics including R², RMSE, MAE, and sMAPE to evaluate model performance
-- **Rich visualization**: Provides various visualization charts to intuitively display model performance and analysis results
-- **Carbon emission estimation**: Calculates and visualizes carbon emissions across provinces based on predicted electricity generation
+### Random Forest
+- **Purpose**: Ensemble learning for robust predictions
+- **Best for**: Non-linear relationships and feature importance analysis
+- **Parameters**: Configurable number of trees and depth
 
-## Notes
+## 📈 Visualization
 
-- Running the visualization script requires running the main script first to generate necessary intermediate files
-- Some geospatial visualizations require internet connection for loading China map data
-- Training the TSRF-Transformer model may require significant computational resources; GPU environment is recommended to accelerate training
+The system generates various types of visualizations:
+
+### Performance Charts
+- Model accuracy metrics (R², MAE, RMSE, MAPE)
+- Prediction vs. actual value comparisons
+- Error distribution analysis
+
+### Comparison Dashboards
+- Multi-model performance comparison
+- Provincial comparison analysis
+- Time series trend visualization
+
+### Academic-Style Reports
+- Publication-ready charts with proper formatting
+- Statistical significance indicators
+- Comprehensive performance metrics
+
+## ⚙️ Configuration
+
+Modify `src/utils/config.py` to customize:
+
+- Model hyperparameters
+- Data processing options
+- Visualization settings
+- Output directories
+- Logging levels
+
+Example configuration:
+
+```python
+# Model settings
+LSTM_EPOCHS = 100
+LSTM_BATCH_SIZE = 32
+SEQUENCE_LENGTH = 10
+
+# Visualization settings
+CHART_STYLE = 'academic'
+FIGURE_SIZE = (12, 8)
+DPI = 300
+
+# Output settings
+SAVE_MODELS = True
+GENERATE_REPORTS = True
+```
+
+## 📝 Logging
+
+The system provides comprehensive logging:
+
+- **INFO**: General operation status
+- **DEBUG**: Detailed execution information
+- **WARNING**: Potential issues
+- **ERROR**: Error conditions
+
+Logs are saved to `outputs/logs/` with timestamps and can be configured for different verbosity levels.
+
+## 🧪 Testing
+
+Run the test suite to verify system functionality:
+
+```bash
+# Run all tests
+
+## Model Building and Design
+
+### Model Architecture
+
+The system employs three primary models for carbon emission prediction:
+1. **LSTM**: Captures temporal dependencies in sequential data.
+2. **ARIMA**: Handles trend and seasonality in time series data.
+3. **Random Forest**: Provides robust predictions for non-linear relationships.
+
+### Design Philosophy
+- **Modularity**: Each model is implemented as a standalone module for easy replacement or extension.
+- **Scalability**: Supports large datasets with efficient preprocessing and parallel training.
+- **Reproducibility**: Ensures consistent results through fixed random seeds and versioned dependencies.
+
+### Key Insights
+- **Feature Engineering**: Combines spatial and temporal features for enhanced prediction accuracy.
+- **Hyperparameter Tuning**: Uses grid search and cross-validation to optimize model performance.
+- **Error Analysis**: Provides detailed metrics and visualizations for model evaluation.
+python -m pytest tests/
+
+# Run specific test categories
+python -m pytest tests/test_models.py
+python -m pytest tests/test_visualization.py
+```
+
+## 📊 Performance Metrics
+
+The system evaluates models using multiple metrics:
+
+- **R² Score**: Coefficient of determination
+- **MAE**: Mean Absolute Error
+- **RMSE**: Root Mean Square Error
+- **MAPE**: Mean Absolute Percentage Error
+
+### Development Guidelines
+
+- Follow PEP 8 style guidelines
+- Add docstrings to all functions and classes
+- Include unit tests for new features
+- Update documentation as needed
