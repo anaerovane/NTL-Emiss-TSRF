@@ -5,6 +5,9 @@
 [![Status](https://img.shields.io/badge/Status-Active-brightgreen.svg)]()
 
 A comprehensive carbon emission analysis and prediction system using machine learning techniques. This project provides tools for data processing, model training, prediction, and visualization of carbon emission data.
+## Author
+
+Wuzheng Dong, Bojia Guo
 
 ## 🚀 Features
 
